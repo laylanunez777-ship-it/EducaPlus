@@ -1,11 +1,11 @@
 const menuMobile = document.getElementById("menuMobile");
 const menu = document.querySelector(".menu");
 
-menuMobile.addEventListener("click", () => {
-
-    menu.classList.toggle("show");
-
-});
+if (menuMobile && menu) {
+    menuMobile.addEventListener("click", () => {
+        menu.classList.toggle("show");
+    });
+}
 
 
 // ================================
@@ -15,9 +15,7 @@ menuMobile.addEventListener("click", () => {
 const links = document.querySelectorAll(".menu a");
 
 links.forEach(link => {
-
     link.addEventListener("click", () => {
-
         links.forEach(item => {
             item.classList.remove("active");
         });
@@ -25,29 +23,33 @@ links.forEach(link => {
         link.classList.add("active");
 
         // Ocultar menú móvil
-        menu.classList.remove("show");
-
+        if (menu) {
+            menu.classList.remove("show");
+        }
     });
-
 });
 
 
 // ================================
-// BOTONES DE CURSOS
+// BOTONES O ENLACES DE CURSOS
 // ================================
 
-const courseButtons = document.querySelectorAll(".course-bottom button");
+const courseActions = document.querySelectorAll(".course-bottom button, .course-bottom a");
 
-courseButtons.forEach(button => {
+courseActions.forEach(action => {
+    action.addEventListener("click", (event) => {
+        const href = action.getAttribute("href");
 
-    button.addEventListener("click", () => {
+        // Si apunta a un archivo HTML real (y no solo a un ancla #), permite navegar
+        if (href && !href.startsWith("#")) {
+            return;
+        }
 
+        event.preventDefault();
         alert(
             "¡Excelente! Próximamente podrás comenzar este curso."
         );
-
     });
-
 });
 
 
@@ -58,15 +60,11 @@ courseButtons.forEach(button => {
 const activityButtons = document.querySelectorAll(".activity-card button");
 
 activityButtons.forEach(button => {
-
     button.addEventListener("click", () => {
-
         alert(
             "La actividad estará disponible próximamente."
         );
-
     });
-
 });
 
 
@@ -76,25 +74,19 @@ activityButtons.forEach(button => {
 
 const periodFilter = document.getElementById("periodFilter");
 
-periodFilter.addEventListener("change", () => {
+if (periodFilter) {
+    periodFilter.addEventListener("change", () => {
+        const selected = periodFilter.value;
 
-    const selected = periodFilter.value;
-
-    if (selected === "3") {
-
-        alert("Mostrando datos de los últimos 3 meses.");
-
-    } else if (selected === "6") {
-
-        alert("Mostrando datos de los últimos 6 meses.");
-
-    } else {
-
-        alert("Mostrando datos del último año.");
-
-    }
-
-});
+        if (selected === "3") {
+            alert("Mostrando datos de los últimos 3 meses.");
+        } else if (selected === "6") {
+            alert("Mostrando datos de los últimos 6 meses.");
+        } else {
+            alert("Mostrando datos del último año.");
+        }
+    });
+}
 
 
 // ================================
@@ -103,13 +95,13 @@ periodFilter.addEventListener("change", () => {
 
 const loginButton = document.querySelector(".login-btn");
 
-loginButton.addEventListener("click", () => {
-
-    alert(
-        "Aquí colocaremos posteriormente el formulario de inicio de sesión."
-    );
-
-});
+if (loginButton) {
+    loginButton.addEventListener("click", () => {
+        alert(
+            "Aquí colocaremos posteriormente el formulario de inicio de sesión."
+        );
+    });
+}
 
 
 // ================================
@@ -118,10 +110,10 @@ loginButton.addEventListener("click", () => {
 
 const editProfile = document.querySelector(".profile .primary-btn");
 
-editProfile.addEventListener("click", () => {
-
-    alert(
-        "Aquí podremos agregar posteriormente la edición del perfil."
-    );
-
-});
+if (editProfile) {
+    editProfile.addEventListener("click", () => {
+        alert(
+            "Aquí podremos agregar posteriormente la edición del perfil."
+        );
+    });
+}
