@@ -19,7 +19,6 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-G8D9MVHPDC');
     </script>
 
@@ -56,7 +55,7 @@
 
     <main>
 
-        <!-- ==================== INICIO ==================== -->
+        <!-- INICIO -->
         <section id="inicio" class="hero">
             <div class="hero-text">
                 <p class="welcome">👋 Bienvenido a EducaPlus</p>
@@ -102,12 +101,9 @@
 
             <div class="hero-card">
                 <div class="student-card">
-                    <div class="student-icon">
-                        🎓
-                    </div>
+                    <div class="student-icon">🎓</div>
 
                     <h3>Tu progreso</h3>
-
                     <p>¡Sigue así! Has avanzado mucho.</p>
 
                     <div class="progress-container">
@@ -142,13 +138,11 @@
             </div>
         </section>
 
-        <!-- ==================== CURSOS ==================== -->
+        <!-- CURSOS -->
         <section id="cursos" class="section">
             <div class="section-title">
                 <p>APRENDE A TU RITMO</p>
-
                 <h2>Explora nuestros cursos</h2>
-
                 <span>
                     Encuentra contenidos educativos y mejora tus conocimientos.
                 </span>
@@ -156,10 +150,7 @@
 
             <div class="courses-grid">
                 <article class="course-card">
-                    <div class="course-icon math">
-                        📐
-                    </div>
-
+                    <div class="course-icon math">📐</div>
                     <h3>Matemáticas</h3>
 
                     <p>
@@ -183,10 +174,7 @@
                 </article>
 
                 <article class="course-card">
-                    <div class="course-icon science">
-                        🔬
-                    </div>
-
+                    <div class="course-icon science">🔬</div>
                     <h3>Ciencias</h3>
 
                     <p>
@@ -201,10 +189,7 @@
                 </article>
 
                 <article class="course-card">
-                    <div class="course-icon spanish">
-                        📖
-                    </div>
-
+                    <div class="course-icon spanish">📖</div>
                     <h3>Español</h3>
 
                     <p>
@@ -219,10 +204,7 @@
                 </article>
 
                 <article class="course-card">
-                    <div class="course-icon english">
-                        🌎
-                    </div>
-
+                    <div class="course-icon english">🌎</div>
                     <h3>Inglés</h3>
 
                     <p>
@@ -238,13 +220,11 @@
             </div>
         </section>
 
-        <!-- ==================== ACTIVIDADES ==================== -->
+        <!-- ACTIVIDADES -->
         <section id="actividades" class="section light-section">
             <div class="section-title">
                 <p>PRACTICA</p>
-
                 <h2>Actividades educativas</h2>
-
                 <span>
                     Refuerza tus conocimientos con diferentes actividades.
                 </span>
@@ -274,13 +254,11 @@
             </div>
         </section>
 
-        <!-- ==================== ANALÍTICA ==================== -->
+        <!-- ANALÍTICA -->
         <section id="analitica" class="section">
             <div class="section-title">
                 <p>ANALÍTICA EDUCATIVA</p>
-
                 <h2>Conoce tu rendimiento</h2>
-
                 <span>
                     Observa tu progreso y descubre en qué áreas puedes mejorar.
                 </span>
@@ -418,13 +396,11 @@
             </div>
         </section>
 
-        <!-- ==================== LOGROS ==================== -->
+        <!-- LOGROS -->
         <section id="logros" class="section light-section">
             <div class="section-title">
                 <p>RECONOCIMIENTO</p>
-
                 <h2>Tus logros</h2>
-
                 <span>
                     Cada esfuerzo cuenta. ¡Sigue avanzando!
                 </span>
@@ -457,15 +433,12 @@
             </div>
         </section>
 
-        <!-- ==================== PERFIL ==================== -->
+        <!-- PERFIL -->
         <section id="perfil" class="section">
             <div class="profile">
-                <div class="profile-avatar">
-                    👩‍🎓
-                </div>
+                <div class="profile-avatar">👩‍🎓</div>
 
                 <h2>Mi perfil</h2>
-
                 <p>Estudiante EducaPlus</p>
 
                 <div class="profile-data">
@@ -493,7 +466,7 @@
 
     </main>
 
-    <!-- ==================== FOOTER ==================== -->
+    <!-- FOOTER -->
     <footer>
         <div class="footer-logo">
             🎓 EducaPlus
@@ -512,34 +485,79 @@
 
         <p class="copyright">
             © 2026 EducaPlus.
-            Oriel Hernández  -  Layla Nuñez
+            Oriel Hernández - Layla Nuñez
         </p>
     </footer>
 
     <script src="app.js"></script>
-    
-<script>
-  // Evento personalizado: scroll_90
-  let scroll90Registrado = false;
 
-  window.addEventListener('scroll', function () {
-    const alturaTotal = document.documentElement.scrollHeight;
-    const alturaVisible = window.innerHeight;
-    const desplazamiento = window.scrollY;
+    <!-- EVENTOS PERSONALIZADOS DE GOOGLE ANALYTICS 4 -->
+    <script>
+      // Envío de eventos personalizados a Google Analytics 4
+      function enviarEventoGA4(nombreEvento, parametros = {}) {
+        if (typeof gtag === 'function') {
+          gtag('event', nombreEvento, parametros);
+        }
+      }
 
-    const porcentaje =
-      (desplazamiento + alturaVisible) / alturaTotal * 100;
+      // 1. Clic en las actividades educativas
+      document.querySelectorAll('.activity-card button').forEach((boton) => {
+        boton.addEventListener('click', function () {
+          const actividad = this.closest('.activity-card');
 
-    if (porcentaje >= 90 && !scroll90Registrado) {
-      scroll90Registrado = true;
-
-      gtag('event', 'scroll_90', {
-        event_category: 'engagement',
-        event_label: 'Lectura del 90 por ciento'
+          enviarEventoGA4('click_actividad', {
+            nombre_actividad: actividad?.querySelector('h3')?.textContent.trim() || 'Actividad',
+            accion: this.textContent.trim()
+          });
+        });
       });
-    }
-  });
-</script>
+
+      // 2. Clic en los cursos
+      document.querySelectorAll('.course-bottom a').forEach((enlace) => {
+        enlace.addEventListener('click', function () {
+          const tarjeta = this.closest('.course-card');
+
+          enviarEventoGA4('click_curso', {
+            nombre_curso: tarjeta?.querySelector('h3')?.textContent.trim() || 'Curso'
+          });
+        });
+      });
+
+      // 3. Clic en los enlaces de navegación
+      document.querySelectorAll('.menu a, .footer-links a, .hero-buttons a').forEach((enlace) => {
+        enlace.addEventListener('click', function () {
+          enviarEventoGA4('click_navegacion', {
+            seccion: this.textContent.trim(),
+            destino: this.getAttribute('href') || ''
+          });
+        });
+      });
+
+      // 4. Scroll del 90 % de la página
+      let scroll90Registrado = false;
+
+      function comprobarScroll90() {
+        if (scroll90Registrado) return;
+
+        const alturaDocumento = document.documentElement.scrollHeight;
+        const alturaVisible = window.innerHeight;
+        const desplazamientoMaximo = Math.max(1, alturaDocumento - alturaVisible);
+        const porcentajeRecorrido = (window.scrollY / desplazamientoMaximo) * 100;
+
+        if (porcentajeRecorrido >= 90) {
+          scroll90Registrado = true;
+
+          enviarEventoGA4('scroll_90', {
+            porcentaje_scroll: 90,
+            tipo_interaccion: 'lectura'
+          });
+        }
+      }
+
+      window.addEventListener('scroll', comprobarScroll90, { passive: true });
+      window.addEventListener('resize', comprobarScroll90);
+      comprobarScroll90();
+    </script>
 
 </body>
 </html>
