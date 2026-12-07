@@ -517,5 +517,29 @@
     </footer>
 
     <script src="app.js"></script>
+    
+<script>
+  // Evento personalizado: scroll_90
+  let scroll90Registrado = false;
+
+  window.addEventListener('scroll', function () {
+    const alturaTotal = document.documentElement.scrollHeight;
+    const alturaVisible = window.innerHeight;
+    const desplazamiento = window.scrollY;
+
+    const porcentaje =
+      (desplazamiento + alturaVisible) / alturaTotal * 100;
+
+    if (porcentaje >= 90 && !scroll90Registrado) {
+      scroll90Registrado = true;
+
+      gtag('event', 'scroll_90', {
+        event_category: 'engagement',
+        event_label: 'Lectura del 90 por ciento'
+      });
+    }
+  });
+</script>
+
 </body>
 </html>
